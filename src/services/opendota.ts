@@ -20,3 +20,19 @@ export async function getHeroById(id: number): Promise<Hero | undefined> {
   const heroes = await getHeroes();
   return heroes.find((hero) => hero.id === id);
 }
+
+export async function filterHeroes(attr?: string, role?: string): Promise<Hero[]> {
+  let heroes = await getHeroes();
+
+  if (attr) {
+    heroes = heroes.filter((hero) => hero.primary_attr.toLowerCase() === attr.toLowerCase());
+  }
+
+  if (role) {
+    heroes = heroes.filter((hero) => 
+      hero.roles.some((r) => r.toLowerCase() === role.toLowerCase())
+    );
+  }
+
+  return heroes;
+}

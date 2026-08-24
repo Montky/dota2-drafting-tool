@@ -1,17 +1,27 @@
 import express from 'express';
-import { getHeroes, getHeroById } from './services/opendota';
+import cors from 'cors';
+import { getHeroById, filterHeroes } from './services/opendota';
 
 const app = express();
 const PORT = 3000;
+
+// Habilitar CORS para permitir peticiones desde cualquier origen (Frontend)
+app.use(cors());
+
+// Permitir que el servidor entienda JSON en las peticiones
+app.use(express.json());
 
 app.get('/', (req, res) => {
   res.send('API Status: OK');
 });
 
-// Ruta para obtener todos los héroes
+// Ruta para obtener héroes con filtros opcionales (attr, role)
 app.get('/api/heroes', async (req, res) => {
   try {
-    const heroes = await getHeroes();
+    const attr = req.query.attr as string | undefined;
+    const role = req.query.role as string | undefined;
+
+    const heroes = await filterHeroes(attr, role);
     res.json({ count: heroes.length, data: heroes });
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch heroes' });
