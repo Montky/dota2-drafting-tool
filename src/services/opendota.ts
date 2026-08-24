@@ -15,3 +15,8 @@ export async function getHeroes(): Promise<Hero[]> {
   const heroes: Hero[] = await response.json();
   return heroes;
 }
+
+export async function getHeroById(id: number): Promise<Hero | undefined> {
+  const heroes = await getHeroes();
+  return heroes.find((hero) => hero.id === id);
+}
